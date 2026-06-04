@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="Réparation express de téléphones portables : écrans cassés, batteries, caméras, connecteurs de charge et déblocage logiciel. Diagnostic gratuit et devis immédiat. Service premium certifié.">
+  <meta name="theme-color" content="#111111">
+  <title>Réparation Mobile Express | Experts Certifiés</title>
+  <!-- Google Fonts: Poppins, Inter, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Montserrat:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #111111;
+      color: #FFFFFF;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .hero-title, .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+    .montserrat {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* Palette */
+    :root {
+      --blue: #0066FF;
+      --black: #111111;
+      --white: #FFFFFF;
+      --whatsapp: #25D366;
+      --gray-light: #f0f0f0;
+      --dark-surface: #1a1a1a;
+      --border-dim: #2a2a2a;
+    }
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,102,255,0.3);
+    }
+    .btn-primary:hover {
+      background: #0052cc;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px rgba(0,102,255,0.4);
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: white;
+      box-shadow: 0 8px 20px rgba(37,211,102,0.25);
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px rgba(37,211,102,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover {
+      background: white;
+      color: #111;
+    }
+    /* Header / Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(17,17,17,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: var(--blue);
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+    /* Hero */
+    .hero {
+      padding: 140px 0 80px;
+      background: radial-gradient(circle at 30% 30%, #1a1a2e, #111111);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #cccccc;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+    }
+    /* Services cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .service-card {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 30px 25px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--blue);
+      box-shadow: 0 20px 30px rgba(0,102,255,0.15);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--blue);
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+    .stat-item i {
+      font-size: 2.5rem;
+      color: var(--blue);
+      margin-bottom: 15px;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+    }
+    /* Timeline */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: 5%;
+      width: 90%;
+      height: 2px;
+      background: #333;
+      z-index: 0;
+    }
+    .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      flex: 1;
+    }
+    .step-circle {
+      width: 60px;
+      height: 60px;
+      background: #1a1a1a;
+      border: 3px solid var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 1.5rem;
+      color: var(--blue);
+      background: #111;
+    }
+    /* Testimonials slider simple */
+    .testimonial-slider {
+      display: flex;
+      overflow-x: auto;
+      gap: 25px;
+      padding-bottom: 20px;
+      scroll-snap-type: x mandatory;
+    }
+    .testimonial-card {
+      min-width: 300px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 25px;
+      scroll-snap-align: start;
+    }
+    .stars {
+      color: #fbbf24;
+      margin-bottom: 12px;
+    }
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #2a2a2a;
+      padding: 20px 0;
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      color: #bbb;
+    }
+    .faq-answer.open {
+      max-height: 200px;
+      margin-top: 12px;
+    }
+    /* Contact form */
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 15px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+    }
+    .contact-form button {
+      width: 100%;
+    }
+    /* Floating buttons */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--whatsapp);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 10px 25px rgba(37,211,102,0.4);
+      z-index: 999;
+      transition: 0.3s;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      background: #333;
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 998;
+      opacity: 0.7;
+    }
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .timeline {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .timeline::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="logo">Mobile<span>Fix</span></div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pourquoi">Pourquoi nous</a>
+        <a href="#process">Processus</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Votre voiture remise en état rapidement par des experts certifiés</h1>
+          <p>Carrosserie abîmée, moteur défectueux ou problème électronique ? Nous réparons votre véhicule rapidement avec des pièces de qualité.</p>
+          <div class="cta-group">
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-file-invoice"></i> Demander un devis</a>
+            <a href="https://wa.me/1234567890" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Contacter sur WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://placehold.co/600x400/1a1a1a/white?text=Technicien+Expert+Réparation" alt="Technicien professionnel réparant un smartphone moderne">
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Nos Services</h2>
+        <p class="section-subtitle">Solutions complètes pour tous vos problèmes mobiles</p>
+        <div class="services-grid">
+          <div class="service-card"><i class="fas fa-mobile-alt service-icon"></i><h3>Réparation d'écran</h3><p>Remplacement d'écran cassé avec pièces OEM de qualité supérieure.</p></div>
+          <div class="service-card"><i class="fas fa-battery-full service-icon"></i><h3>Changement de batterie</h3><p>Batterie neuve installée pour une autonomie comme au premier jour.</p></div>
+          <div class="service-card"><i class="fas fa-camera service-icon"></i><h3>Réparation caméra</h3><p>Remplacement du module photo avant ou arrière, netteté garantie.</p></div>
+          <div class="service-card"><i class="fas fa-plug service-icon"></i><h3>Connecteur de charge</h3><p>Réparation du port de charge défectueux, soudure précise.</p></div>
+          <div class="service-card"><i class="fas fa-lock-open service-icon"></i><h3>Déblocage logiciel</h3><p>Suppression de code, réinitialisation, mise à jour système.</p></div>
+          <div class="service-card"><i class="fas fa-stethoscope service-icon"></i><h3>Diagnostic complet</h3><p>Analyse approfondie gratuite de votre appareil en 15 minutes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POURQUOI NOUS -->
+    <section id="pourquoi" style="background: #0d0d0d;">
+      <div class="container">
+        <h2 class="section-title">Pourquoi nous choisir</h2>
+        <div class="stats-grid">
+          <div class="stat-item"><i class="fas fa-tools"></i><div class="stat-number">500+</div><p>Téléphones réparés</p></div>
+          <div class="stat-item"><i class="fas fa-smile"></i><div class="stat-number">98%</div><p>Clients satisfaits</p></div>
+          <div class="stat-item"><i class="fas fa-bolt"></i><div class="stat-number">30min</div><p>Intervention rapide</p></div>
+          <div class="stat-item"><i class="fas fa-shield-alt"></i><div class="stat-number">1 an</div><p>Garantie</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSUS -->
+    <section id="process">
+      <div class="container">
+        <h2 class="section-title">Processus de réparation</h2>
+        <div class="timeline">
+          <div class="step"><div class="step-circle">1</div><h4>Diagnostic</h4><p>Analyse précise</p></div>
+          <div class="step"><div class="step-circle">2</div><h4>Devis gratuit</h4><p>Transparence</p></div>
+          <div class="step"><div class="step-circle">3</div><h4>Réparation</h4><p>Expertise rapide</p></div>
+          <div class="step"><div class="step-circle">4</div><h4>Livraison</h4><p>Appareil comme neuf</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS -->
+    <section style="background: #0d0d0d;">
+      <div class="container">
+        <h2 class="section-title">Avis Clients</h2>
+        <div class="testimonial-slider">
+          <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Service incroyable, écran réparé en 20 minutes !"</p><strong>- Sophie M.</strong></div>
+          <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Batterie changée, mon téléphone tient toute la journée."</p><strong>- Karim D.</strong></div>
+          <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Déblocage logiciel réussi sans perte de données."</p><strong>- Julien P.</strong></div>
+          <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Très professionnel, je recommande vivement."</p><strong>- Claire L.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Avant / Après</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="https://placehold.co/400x300/222/white?text=Avant" alt="Avant réparation"></div>
+          <div class="gallery-item"><img src="https://placehold.co/400x300/0066FF/white?text=Apres" alt="Après réparation"></div>
+          <div class="gallery-item"><img src="https://placehold.co/400x300/333/white?text=Ecran+cassé" alt="Avant"></div>
+          <div class="gallery-item"><img src="https://placehold.co/400x300/0066FF/white?text=Comme+neuf" alt="Après"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOITURE -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Notre Véhicule d'Intervention</h2>
+        <p class="section-subtitle">Nous nous déplaçons chez vous avec notre véhicule équipé</p>
+        <div style="border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.5); max-width: 800px; margin: 0 auto;">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80" alt="Véhicule d'intervention MobileFix" style="width: 100%; display: block; border-radius: 24px;">
+        </div>
+        <p style="text-align: center; color: #aaa; margin-top: 20px; font-size: 1rem;">
+          <i class="fas fa-car" style="color: var(--blue); margin-right: 8px;"></i>
+          Intervention à domicile disponible — Paris et région parisienne
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="background: #0d0d0d;">
+      <div class="container">
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq-item"><div class="faq-question">Combien de temps dure une réparation ? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">La plupart des réparations sont effectuées en moins d'une heure.</div></div>
+        <div class="faq-item"><div class="faq-question">Offrez-vous une garantie ? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Oui, toutes nos réparations sont garanties 1 an.</div></div>
+        <div class="faq-item"><div class="faq-question">Le diagnostic est-il gratuit ? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolument, le diagnostic complet est offert.</div></div>
+        <div class="faq-item"><div class="faq-question">Réparez-vous toutes les marques ? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">iPhone, Samsung, Huawei, Xiaomi et bien d'autres.</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contactez-nous</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px;">
+          <div>
+            <p><i class="fas fa-phone-alt"></i> 01 23 45 67 89</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp : +33 6 12 34 56 78</p>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Rue de la Réparation, Paris</p>
+            <p><i class="fas fa-envelope"></i> contact@mobilefix.fr</p>
+            <form class="contact-form" id="contactForm">
+              <input type="text" placeholder="Nom complet" required>
+              <input type="tel" placeholder="Téléphone" required>
+              <input type="text" placeholder="Modèle du téléphone">
+              <textarea rows="3" placeholder="Description du problème"></textarea>
+              <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+          </div>
+          <div style="border-radius: 16px; overflow: hidden;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937586!2d2.292292615674!3d48.858370079287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1610000000000" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background: #0a0a0a; padding: 40px 0; text-align: center;">
+    <div class="container">
+      <div class="logo" style="margin-bottom: 20px;">Mobile<span>Fix</span></div>
+      <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 20px;">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <p style="color: #666;">© 2025 MobileFix - Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/1234567890" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+  <a href="#hero" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+  <script>
+    // Animation au scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.animate-on-scroll, .service-card, .stat-item, .step').forEach(el => observer.observe(el));
+
+    // FAQ accordéon
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const answer = q.nextElementSibling;
+        answer.classList.toggle('open');
+      });
+    });
+
+    // Formulaire
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Message envoyé avec succès ! Nous vous contacterons rapidement.');
+      e.target.reset();
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
